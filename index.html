@@ -107,6 +107,54 @@ body.mood-great{--bg:#eaf5df;--accent:#4f8c59}body.mood-meh{--bg:#e8eee9}body.mo
 const defaults=["📐 Mathematics","🧬 Biology","⚡ Physics","⚗️ Chemistry","🌍 Social Science","📖 English","ગુજરાતી Gujarati","📝 Hindi","💻 Computer"];
 let state=JSON.parse(localStorage.getItem("studybloom-vnext")||"null")||{subjects:defaults.map(x=>{let [icon,...n]=x.split(" ");return{name:n.join(" "),icon,chapters:[],minutes:0}}),tasks:[],scores:[],totalMinutes:0,mood:"okay"};
 let seconds=0,ticking=false,interval=null,lastSession=0,lastSprout="";
+  
+const quotes = [
+  "A little progress each day adds up to remarkable results.",
+  "Curiosity is the beginning of every great discovery.",
+  "Even the tallest trees began as tiny seeds.",
+  "You do not have to know everything to learn something new.",
+  "Great things take time. Let yourself grow.",
+  "Every question is a doorway to discovery.",
+  "A quiet mind can nurture brilliant ideas.",
+  "Mistakes are proof that you are trying.",
+  "The roots of education are bitter, but the fruit is sweet.",
+  "Small steps can lead to extraordinary places.",
+  "Knowledge grows when curiosity is watered.",
+  "Be patient with yourself. You are still becoming.",
+  "A new page is a new possibility.",
+  "The beauty of learning is that nobody can take it away from you.",
+  "Dreams grow stronger when you give them effort.",
+  "Some days you bloom. Some days you grow roots.",
+  "Wonder is the seed of wisdom.",
+  "You can begin again, even in the middle of a journey.",
+  "The forest grows one ring at a time.",
+  "Let your questions be bigger than your fear of getting things wrong."
+];
+
+let recentQuotes = [];
+
+function newQuote() {
+  let available = quotes
+    .map((quote, index) => index)
+    .filter(index => !recentQuotes.includes(index));
+
+  if (!available.length) {
+    recentQuotes = [];
+    available = quotes.map((quote, index) => index);
+  }
+
+  const chosen = available[
+    Math.floor(Math.random() * available.length)
+  ];
+
+  recentQuotes.push(chosen);
+
+  // Remember the last 5 quotes to avoid repetition.
+  if (recentQuotes.length > 5) recentQuotes.shift();
+
+  document.getElementById("dailyQuote").textContent = quotes[chosen];
+}
+  
 const msgs={great:["The forest is sparkling today. Let's make something bloom. ✨","ENERGY DETECTED. Academic vines deployed. 🌿","Your vibes are suspiciously productive. 💀"],okay:["One useful step is enough. 🌱","The forest is ready whenever you are.","No heroic quest required today."],meh:["Meh days count too. Pick one tiny thing.","We can just plant one seed today. 🌱","Tiny progress still counts."],tired:["Sleepy forest mode activated. 🌙","No need to conquer the syllabus tonight.","The trees aren't judging you. 🌳"],overwhelmed:["One thing at a time. 🌿","We are NOT fighting the whole semester at once.","Pause. Breathe. Pick the next single step."],notgreat:["A rough day doesn't define your progress. 💚","No guilt. Just one manageable next step.","The next step can be tiny. 🌱"]};
 function save(){localStorage.setItem("studybloom-vnext",JSON.stringify(state))}
 function esc(x){return String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -129,6 +177,8 @@ function openSubject(){openModal("🌱 Add subject",`<input id=fName placeholder
 function addChapter(i){openModal("📚 Add chapter",`<input id=fName placeholder="Chapter/topic"><select id=fProgress><option value=0>Not started</option><option value=25>25%</option><option value=50>50%</option><option value=75>75%</option><option value=100>Completed</option></select><button onclick="saveChapter(${i})">Add chapter</button>`)}function saveChapter(i){let n=fName.value.trim();if(!n)return;state.subjects[i].chapters.push({name:n,progress:+fProgress.value});save();closeModal();render()}
 function editChapter(i,j){let c=state.subjects[i].chapters[j];openModal("✏️ Edit chapter",`<input id=fName value="${esc(c.name)}"><select id=fProgress><option value=0>Not started</option><option value=25>25%</option><option value=50>50%</option><option value=75>75%</option><option value=100>Completed</option></select><button onclick="updateChapter(${i},${j})">Save</button><button class=danger onclick="removeChapter(${i},${j});closeModal()">Delete</button>`);fProgress.value=c.progress}function updateChapter(i,j){state.subjects[i].chapters[j]={name:fName.value.trim(),progress:+fProgress.value};save();closeModal();render()}function removeChapter(i,j){if(confirm("Remove this chapter?")){state.subjects[i].chapters.splice(j,1);save();render()}}
 function openTask(i=null){let t=i==null?{name:"",days:0}:state.tasks[i];openModal(i==null?"⏰ Add task":"✏️ Edit task",`<input id=fName value="${esc(t.name)}" placeholder="Task/deadline"><input id=fDays type=number min=0 value=${t.days} placeholder="Days left"><button onclick="saveTask(${i==null?"null":i})">Save</button>`)}function saveTask(i){let n=fName.value.trim();if(!n)return;let t={name:n,days:+fDays.value||0};i==null?state.tasks.push(t):state.tasks[i]=t;save();closeModal();render()}function editTask(i){openTask(i)}function removeTask(i){if(confirm("Remove this task?")){state.tasks.splice(i,1);save();render()}}
-function openScore(i=null){let s=i==null?{subject:state.subjects[0]?.name||"",name:"",score:0,max:100}:state.scores[i];openModal(i==null?"📊 Log test score":"✏️ Correct test score",`<select id=fSubject>${state.subjects.map(x=>`<option>${esc(x.name)}</option>`).join("")}</select><input id=fName value="${esc(s.name)}" placeholder="Test name"><div class=row><input id=fScore type=number min=0 value=${s.score} placeholder="Score"><input id=fMax type=number min=1 value=${s.max} placeholder="Maximum"></div><button onclick="saveScore(${i==null?"null":i})">Save score</button>`);fSubject.value=s.subject}function saveScore(i){let score=+fScore.value,max=+fMax.value;if(!max||score<0||score>max)return alert("Please enter a valid score.");let s={subject:fSubject.value,name:fName.value.trim()||"Test",score,max};i==null?state.scores.push(s):state.scores[i]=s;save();closeModal();render()}function editScore(i){openScore(i)}function removeScore(i){if(confirm("Delete this score?")){state.scores.splice(i,1);save();render()}}
-render();updateTimer();if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");
+function openScore(i=null){let s=i==null?{subject:state.subjects[0]?.name||"",name:"",score:0,max:100}:state.scores[i];openModal(i==null?"📊 Log test score":"✏️ Correct test score",`<select id=fSubject>${state.subjects.map(x=>`<option>${esc(x.name)}</option>`).join("")}</select><input id=fName value="${esc(s.name)}" placeholder="Test name"><div class=row><input id=fScore type=number min=0 value=${s.score} placeholder="Score"><input id=fMax type=number min=1 value=${s.max} placeholder="Maximum"></div><button onclick="saveScore(${i==null?"null":i})">Save score</button>`);fSubject.value=s.subject}function saveScore(i){let score=+fScore.value,max=+fMax.value;if(!max||score<0||score>max)return alert("Please enter a valid score.");let s={subject:fSubject.value,name:fName.value.trim()||"Test",score,max};i==null?state.scores.push(s):state.scores[i]=s;save();closeModal();render()}function editScore(i){openScore(i)}function removeScore(i){if(confirm("Delete this score?")){state.scores.splice(i,1);save();rerender();
+updateTimer();
+newQuote();
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");
 </script></body></html>
