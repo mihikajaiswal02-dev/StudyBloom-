@@ -75,7 +75,68 @@ body.mood-great{--bg:#eaf5df;--accent:#4f8c59}body.mood-meh{--bg:#e8eee9}body.mo
   .welcome-top {
     align-items: flex-start;
   }
-                                                                                                                                                                                                                                                                                                                                                                                                                                             }
+
+/* FOUR-TAB NAVIGATION */
+body {
+  padding-bottom: 90px;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #fffaf0f2;
+  border-top: 1px solid #d8dfcf;
+  backdrop-filter: blur(12px);
+}
+
+.bottom-nav button {
+  flex: 1;
+  max-width: 150px;
+  background: transparent;
+  color: #294235;
+  border-radius: 18px;
+  padding: 10px 5px;
+  font-size: 14px;
+  transition: background .25s, transform .25s;
+}
+
+.bottom-nav button.active {
+  background: #dfeadb;
+  transform: translateY(-3px);
+}
+
+.bottom-nav button span {
+  display: block;
+  font-size: 22px;
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+  animation: pageReveal .35s ease both;
+}
+
+@keyframes pageReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             }
+  }
 </style></head>
 <body><div class="wrap">
 
@@ -96,13 +157,30 @@ body.mood-great{--bg:#eaf5df;--accent:#4f8c59}body.mood-meh{--bg:#e8eee9}body.mo
 </header>
   
 <div class="grid">
-<section class="card"><h2>🔥 Focus Grove</h2><p class="small">One total timer. Optionally split the finished session across subjects.</p><div id="timer" class="timer">00:00:00</div><div id="tree" class="tree">🌰</div><div class="row"><button onclick="toggleTimer()" id="start">▶ Start</button><button class="secondary" onclick="finishSession()">⏹ Finish</button><button class="secondary" onclick="resetTimer()">↺ Reset</button></div><div id="allocation" class="hidden"><h3>📚 Where did those minutes go?</h3><div id="allocationRows"></div><button onclick="saveAllocation()">Save breakdown</button><button class="secondary" onclick="skipAllocation()">Skip</button></div></section>
-<section class="card"><h2>🌱 Sprout's Campfire</h2><p id="sprout"></p><h3>How are you feeling?</h3><div id="moods" class="moods"></div></section>
-<section class="card wide"><div class="row between"><h2>📚 Subjects</h2><button class="secondary" onclick="openSubject()">➕ Add subject</button></div><div id="subjects"></div></section>
-<section class="card"><div class="row between"><h2>⏰ Deadlines</h2><button class="secondary" onclick="openTask()">➕ Add</button></div><div id="tasks"></div></section>
-<section class="card"><div class="row between"><h2>📊 Test Journal</h2><button class="secondary" onclick="openScore()">➕ Log score</button></div><div id="scores"></div></section>
-<section class="card wide"><h2>🌳 Enchanted Garden</h2><div id="garden" class="tree">🌱</div><p id="gardenText" style="text-align:center"></p></section>
-</div></div><div id="modal" class="modal hidden"><div><div class="row between"><h2 id="modalTitle"></h2><button class="secondary" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div></div>
+<section class="card"><h2>🔥 <section card="card wide table-panel" data-tab="Focus"> </h2><p class="small">One total timer. Optionally split the finished session across subjects.</p><div id="timer" class="timer">00:00:00</div><div id="tree" class="tree">🌰</div><div class="row"><button onclick="toggleTimer()" id="start">▶ Start</button><button class="secondary" onclick="finishSession()">⏹ Finish</button><button class="secondary" onclick="resetTimer()">↺ Reset</button></div><div id="allocation" class="hidden"><h3>📚 Where did those minutes go?</h3><div id="allocationRows"></div><button onclick="saveAllocation()">Save breakdown</button><button class="secondary" onclick="skipAllocation()">Skip</button></div></section>
+<section class="card"><h2>🌱 <section card="card wide table-panel" data tab="Home"> </h2><p id="sprout"></p><h3>How are you feeling?</h3><div id="moods" class="moods"></div></section>
+<section class="card wide"><div class="row between"><h2>📚 <section class="card wide table-panel" data-tab=Journal"> </h2><button class="secondary" onclick="openSubject()">➕ Add subject</button></div><div id="subjects"></div></section>
+<section class="card"><div class="row between"><h2>⏰ <section class="card wide table-panel" data-tab=Journal"> </h2><button class="secondary" onclick="openTask()">➕ Add</button></div><div id="tasks"></div></section>
+<section class="card"><div class="row between"><h2>📊 <section class="card wide table-panel" data-tab=Journal"> </h2><button class="secondary" onclick="openScore()">➕ Log score</button></div><div id="scores"></div></section>
+<section class="card wide"><h2>🌳 <section class="card wide table-panel" data-tab="Garden"> </h2><div id="garden" class="tree">🌱</div><p id="gardenText" style="text-align:center"></p></section></div>
+
+<nav class="bottom-nav">
+  <button class="active" data-tab="home" onclick="showTab('home')">
+    <span>🏡</span>Home
+  </button>
+  <button data-tab="focus" onclick="showTab('focus')">
+    <span>⏱️</span>Focus
+  </button>
+  <button data-tab="journal" onclick="showTab('journal')">
+    <span>📊</span>Journal
+  </button>
+  <button data-tab="garden" onclick="showTab('garden')">
+    <span>🌱</span>Garden
+  </button>
+</nav>
+
+</div><div id="modal"
+ class="modal hidden"><div><div class="row between"><h2 id="modalTitle"></h2><button class="secondary" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div></div>
 <script>
 const defaults=["📐 Mathematics","🧬 Biology","⚡ Physics","⚗️ Chemistry","🌍 Social Science","📖 English","ગુજરાતી Gujarati","📝 Hindi","💻 Computer"];
 let state=JSON.parse(localStorage.getItem("studybloom-vnext")||"null")||{subjects:defaults.map(x=>{let [icon,...n]=x.split(" ");return{name:n.join(" "),icon,chapters:[],minutes:0}}),tasks:[],scores:[],totalMinutes:0,mood:"okay"};
@@ -178,7 +256,17 @@ function addChapter(i){openModal("📚 Add chapter",`<input id=fName placeholder
 function editChapter(i,j){let c=state.subjects[i].chapters[j];openModal("✏️ Edit chapter",`<input id=fName value="${esc(c.name)}"><select id=fProgress><option value=0>Not started</option><option value=25>25%</option><option value=50>50%</option><option value=75>75%</option><option value=100>Completed</option></select><button onclick="updateChapter(${i},${j})">Save</button><button class=danger onclick="removeChapter(${i},${j});closeModal()">Delete</button>`);fProgress.value=c.progress}function updateChapter(i,j){state.subjects[i].chapters[j]={name:fName.value.trim(),progress:+fProgress.value};save();closeModal();render()}function removeChapter(i,j){if(confirm("Remove this chapter?")){state.subjects[i].chapters.splice(j,1);save();render()}}
 function openTask(i=null){let t=i==null?{name:"",days:0}:state.tasks[i];openModal(i==null?"⏰ Add task":"✏️ Edit task",`<input id=fName value="${esc(t.name)}" placeholder="Task/deadline"><input id=fDays type=number min=0 value=${t.days} placeholder="Days left"><button onclick="saveTask(${i==null?"null":i})">Save</button>`)}function saveTask(i){let n=fName.value.trim();if(!n)return;let t={name:n,days:+fDays.value||0};i==null?state.tasks.push(t):state.tasks[i]=t;save();closeModal();render()}function editTask(i){openTask(i)}function removeTask(i){if(confirm("Remove this task?")){state.tasks.splice(i,1);save();render()}}
 function openScore(i=null){let s=i==null?{subject:state.subjects[0]?.name||"",name:"",score:0,max:100}:state.scores[i];openModal(i==null?"📊 Log test score":"✏️ Correct test score",`<select id=fSubject>${state.subjects.map(x=>`<option>${esc(x.name)}</option>`).join("")}</select><input id=fName value="${esc(s.name)}" placeholder="Test name"><div class=row><input id=fScore type=number min=0 value=${s.score} placeholder="Score"><input id=fMax type=number min=1 value=${s.max} placeholder="Maximum"></div><button onclick="saveScore(${i==null?"null":i})">Save score</button>`);fSubject.value=s.subject}function saveScore(i){let score=+fScore.value,max=+fMax.value;if(!max||score<0||score>max)return alert("Please enter a valid score.");let s={subject:fSubject.value,name:fName.value.trim()||"Test",score,max};i==null?state.scores.push(s):state.scores[i]=s;save();closeModal();render()}function editScore(i){openScore(i)}function removeScore(i){if(confirm("Delete this score?")){state.scores.splice(i,1);save();rerender();
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               function showTab(tab) {
+  document.querySelectorAll(".tab-panel").forEach(panel => {
+    panel.classList.toggle("active", panel.dataset.tab === tab);
+  });
+
+  document.querySelectorAll(".bottom-nav button").forEach(button => {
+    button.classList.toggle("active", button.dataset.tab === tab);
+  });
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               }                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             
 updateTimer();
 newQuote();
+showTab("Home");                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");
 </script></body></html>
