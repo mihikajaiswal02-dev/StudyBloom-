@@ -157,12 +157,12 @@ body {
 </header>
   
 <div class="grid">
-<section class="card"><h2>🔥 <section card="card wide table-panel" data-tab="Focus"> </h2><p class="small">One total timer. Optionally split the finished session across subjects.</p><div id="timer" class="timer">00:00:00</div><div id="tree" class="tree">🌰</div><div class="row"><button onclick="toggleTimer()" id="start">▶ Start</button><button class="secondary" onclick="finishSession()">⏹ Finish</button><button class="secondary" onclick="resetTimer()">↺ Reset</button></div><div id="allocation" class="hidden"><h3>📚 Where did those minutes go?</h3><div id="allocationRows"></div><button onclick="saveAllocation()">Save breakdown</button><button class="secondary" onclick="skipAllocation()">Skip</button></div></section>
-<section class="card"><h2>🌱 <section card="card wide table-panel" data tab="Home"> </h2><p id="sprout"></p><h3>How are you feeling?</h3><div id="moods" class="moods"></div></section>
-<section class="card wide"><div class="row between"><h2>📚 <section class="card wide table-panel" data-tab=Journal"> </h2><button class="secondary" onclick="openSubject()">➕ Add subject</button></div><div id="subjects"></div></section>
-<section class="card"><div class="row between"><h2>⏰ <section class="card wide table-panel" data-tab=Journal"> </h2><button class="secondary" onclick="openTask()">➕ Add</button></div><div id="tasks"></div></section>
-<section class="card"><div class="row between"><h2>📊 <section class="card wide table-panel" data-tab=Journal"> </h2><button class="secondary" onclick="openScore()">➕ Log score</button></div><div id="scores"></div></section>
-<section class="card wide"><h2>🌳 <section class="card wide table-panel" data-tab="Garden"> </h2><div id="garden" class="tree">🌱</div><p id="gardenText" style="text-align:center"></p></section></div>
+<section card="card wide tab-panel" data-tab="Focus"> </h2><p class="small">One total timer. Optionally split the finished session across subjects.</p><div id="timer" class="timer">00:00:00</div><div id="tree" class="tree">🌰</div><div class="row"><button onclick="toggleTimer()" id="start">▶ Start</button><button class="secondary" onclick="finishSession()">⏹ Finish</button><button class="secondary" onclick="resetTimer()">↺ Reset</button></div><div id="allocation" class="hidden"><h3>📚 Where did those minutes go?</h3><div id="allocationRows"></div><button onclick="saveAllocation()">Save breakdown</button><button class="secondary" onclick="skipAllocation()">Skip</button></div></section>
+<section card="card wide tab-panel" data tab="Home"> </h2><p id="sprout"></p><h3>How are you feeling?</h3><div id="moods" class="moods"></div></section>
+<section class="card wide tab-panel" data-tab=Journal"> </h2><button class="secondary" onclick="openSubject()">➕ Add subject</button></div><div id="subjects"></div></section>
+<section class="card wide tab-panel" data-tab=Journal"> </h2><button class="secondary" onclick="openTask()">➕ Add</button></div><div id="tasks"></div></section>
+<section class="card wide tab-panel" data-tab=Journal"> </h2><button class="secondary" onclick="openScore()">➕ Log score</button></div><div id="scores"></div></section>
+<section class="card wide tab-panel" data-tab="Garden"> </h2><div id="garden" class="tree">🌱</div><p id="gardenText" style="text-align:center"></p></section></div>
 
 <nav class="bottom-nav">
   <button class="active" data-tab="home" onclick="showTab('home')">
